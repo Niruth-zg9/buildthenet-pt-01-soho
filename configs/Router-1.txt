@@ -1,0 +1,34 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname Router-1
+!
+interface Gi0/0
+ no shutdown
+ ip address 192.168.1.1 255.255.255.0
+ switchport mode trunk
+!
+interface Gi0/1
+ no shutdown
+!
+interface Gi0/2
+ no shutdown
+!
+interface Se0/0/0
+ no shutdown
+!
+interface Se0/0/1
+ no shutdown
+!
+interface Console
+ no shutdown
+ switchport mode access
+!
+ip dhcp pool dawoud
+ network 192.168.1.1 255.255.255.0
+ default-router 192.168.1.1
+ dns-server 192.168.1.254
+ lease 1
+ip route 0.0.0.0 0.0.0.0 <isp-next-hop-ip>
+end
